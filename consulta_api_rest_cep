@@ -1,0 +1,30 @@
+import requests
+import json
+
+# 1. Obtenha o URL do seu workspace e um token de acesso
+workspace_url = "https://brasilapi.com.br"
+access_token = "<seu-token-de-acesso>"
+
+# 2. Crie o cabeçalho de autorização
+headers = {
+    "Authorization": f"Bearer {access_token}",
+    "Content-Type": "application/json"
+}
+
+# 3. Defina a URL do endpoint da API que você quer chamar
+# Exemplo: para listar clusters
+api_url = f"{workspace_url}/api/cep/v1/25515265"
+
+# 4. Faça a requisição (exemplo com GET)
+response = requests.get(api_url, headers=headers)
+
+# 5. Verifique a resposta
+if response.status_code == 200:
+    print("Requisição bem-sucedida!")
+    dado=response.json()
+else:
+    print(f"Erro: {response.status_code}")
+    print(response.text)
+
+df=spark.createDataFrame([dado])
+display(df)
